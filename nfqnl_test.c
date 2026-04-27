@@ -115,7 +115,7 @@ static uint32_t print_pkt (struct nfq_data *tb, const char *block_host, int *dro
 
 
 		//http
-		if (ntohs(tcp_hdr->dest) != 80)
+		if (ntohs(tcp_hdr->dest) != 80 && ntohs(tcp_hdr->source) != 80)
 			goto end_parse;
 		payload = data + ip_hdr_len + tcp_hdr_len;
 		payload_len = ret - ip_hdr_len - tcp_hdr_len;
